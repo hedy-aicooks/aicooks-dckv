@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+<title id="title">HEDY smart zoning exhaust control panel</title>
+<desc id="desc">Illustration of a stainless master zoning panel with eight zone status inputs, dry-contact feedback, fan VFD speed display, timer schedule and optional LoRa wireless link.</desc>
+<rect width="800" height="600" fill="#f2f4ef"/>
+<rect x="45" y="45" width="710" height="510" rx="24" fill="#e7ebe4"/>
+<text x="80" y="92" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2a24" letter-spacing="2">HEDY SMART ZONING CONTROL</text>
+<text x="80" y="116" font-family="Arial, sans-serif" font-size="12" fill="#5d6b64" letter-spacing="1">DRY-CONTACT FEEDBACK  •  ACTIVE-ZONE FAN SPEED  •  TIMER SCHEDULING</text>
+
+<rect x="120" y="150" width="370" height="365" rx="10" fill="#c7cdc6" stroke="#929d95" stroke-width="2"/>
+<rect x="140" y="170" width="330" height="52" rx="5" fill="#b3bbb3"/>
+<text x="305" y="204" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#3d4b43" text-anchor="middle" letter-spacing="3">MASTER PANEL</text>
+
+<g font-family="Arial, sans-serif" font-size="11" fill="#34423a" text-anchor="middle">
+<rect x="142" y="242" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="177" y="263">ZONE 1</text><text x="177" y="282" fill="#2f8f6b">ACTIVE</text>
+<rect x="222" y="242" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="257" y="263">ZONE 2</text><text x="257" y="282" fill="#2f8f6b">ACTIVE</text>
+<rect x="302" y="242" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="337" y="263">ZONE 3</text><text x="337" y="282" fill="#8a948e">IDLE</text>
+<rect x="382" y="242" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="417" y="263">ZONE 4</text><text x="417" y="282" fill="#8a948e">IDLE</text>
+<rect x="142" y="310" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="177" y="331">ZONE 5</text><text x="177" y="350" fill="#2f8f6b">ACTIVE</text>
+<rect x="222" y="310" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="257" y="331">ZONE 6</text><text x="257" y="350" fill="#8a948e">IDLE</text>
+<rect x="302" y="310" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="337" y="331">ZONE 7</text><text x="337" y="350" fill="#8a948e">IDLE</text>
+<rect x="382" y="310" width="70" height="54" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="417" y="331">ZONE 8</text><text x="417" y="350" fill="#8a948e">IDLE</text>
+</g>
+
+<rect x="142" y="386" width="310" height="52" rx="5" fill="#102b25"/>
+<text x="158" y="408" font-family="Arial, sans-serif" font-size="10" fill="#e9a23b" letter-spacing="1">FAN SPEED FROM ACTIVE ZONES</text>
+<text x="158" y="430" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#e9a23b">3 OF 8 ZONES  •  46 Hz</text>
+<g font-family="Arial, sans-serif" font-size="11" fill="#56645d" text-anchor="middle">
+<rect x="142" y="456" width="96" height="40" rx="5" fill="#d8ddd7" stroke="#aab3ac"/><text x="190" y="482">AUTO</text>
+<rect x="249" y="456" width="96" height="40" rx="5" fill="#d8ddd7" stroke="#aab3ac"/><text x="297" y="482">TIMER</text>
+<rect x="356" y="456" width="96" height="40" rx="5" fill="#d8ddd7" stroke="#aab3ac"/><text x="404" y="482">MANUAL</text>
+</g>
+
+<rect x="535" y="150" width="150" height="365" rx="10" fill="#d7ddd6" stroke="#929d95" stroke-width="2"/>
+<text x="555" y="185" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#34423a">ZONE INPUTS</text>
+<g font-family="Arial, sans-serif" font-size="11" fill="#46544c">
+<text x="555" y="218">STOVE SWITCH</text><text x="555" y="248">HOOD CONTACT</text>
+<text x="555" y="278">DRY CONTACT</text><text x="555" y="308">REMOTE PANEL</text>
+<text x="555" y="338">LORA OPTION</text><text x="555" y="368">UV CONTROL</text>
+<text x="555" y="398">FAN VFD</text><text x="555" y="428">BMS READY</text>
+</g>
+<g fill="#2f8f6b">
+<rect x="648" y="208" width="22" height="8" rx="4"/><rect x="648" y="238" width="22" height="8" rx="4"/>
+<rect x="648" y="268" width="22" height="8" rx="4"/><rect x="648" y="298" width="22" height="8" rx="4"/>
+<rect x="648" y="328" width="22" height="8" rx="4"/><rect x="648" y="358" width="22" height="8" rx="4"/>
+<rect x="648" y="388" width="22" height="8" rx="4"/><rect x="648" y="418" width="22" height="8" rx="4"/>
+</g>
+<text x="555" y="474" font-family="Arial, sans-serif" font-size="11" fill="#56645d">UP TO 40-60% SAVING</text>
+<text x="555" y="496" font-family="Arial, sans-serif" font-size="11" fill="#56645d">NO CABLE TRUNKING</text>
+
+<rect x="45" y="555" width="710" height="10" rx="5" fill="#e9a23b"/>
+</svg>

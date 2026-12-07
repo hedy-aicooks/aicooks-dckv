@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+<title id="title">AICOOKS DCKV fully automatic control cabinet</title>
+<desc id="desc">Illustration of an AICOOKS DCKV stainless control cabinet with zone screen, sensor inputs, variable-speed drives and manual bypass controls.</desc>
+<rect width="800" height="600" fill="#f2f4ef"/>
+<rect x="40" y="40" width="720" height="520" rx="22" fill="#e7ebe4"/>
+<text x="70" y="88" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1b2a24" letter-spacing="2">AICOOKS DCKV</text>
+<text x="70" y="112" font-family="Arial, sans-serif" font-size="12" fill="#5d6b64" letter-spacing="1">FULLY AUTOMATIC DEMAND CONTROL</text>
+
+<rect x="125" y="140" width="300" height="355" rx="10" fill="#c8cec7" stroke="#99a39c" stroke-width="2"/>
+<rect x="145" y="160" width="260" height="170" rx="6" fill="#102b25"/>
+<rect x="152" y="167" width="246" height="156" rx="3" fill="#183f35"/>
+<text x="166" y="190" font-family="Arial, sans-serif" font-size="11" fill="#e9a23b" letter-spacing="1">LIVE ZONE MAP</text>
+<line x1="165" y1="200" x2="385" y2="200" stroke="#35584e"/>
+<g font-family="Arial, sans-serif" font-size="10" fill="#d7e4de">
+<text x="166" y="222">HOOD 01  68%</text><text x="285" y="222">HOOD 02  41%</text>
+<text x="166" y="248">HOOD 03  92%</text><text x="285" y="248">SUPPLY  62%</text>
+<text x="166" y="274">UV BANK  ON</text><text x="285" y="274">FIRE     OK</text>
+</g>
+<g fill="#2f8f6b">
+<rect x="166" y="292" width="95" height="12" rx="2"/><rect x="285" y="292" width="55" height="12" rx="2"/>
+<rect x="166" y="312" width="110" height="12" rx="2"/><rect x="285" y="312" width="85" height="12" rx="2"/>
+</g>
+<text x="160" y="354" font-family="Arial, sans-serif" font-size="11" fill="#d7e4de">POWER SAVED THIS SHIFT</text>
+<text x="160" y="382" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#e9a23b">61.4%</text>
+<g font-family="Arial, sans-serif" font-size="10" fill="#58655e" text-anchor="middle">
+<rect x="154" y="400" width="46" height="42" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="177" y="426">AUTO</text>
+<rect x="212" y="400" width="46" height="42" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="235" y="426">STOP</text>
+<rect x="270" y="400" width="46" height="42" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="293" y="426">BYPASS</text>
+<rect x="328" y="400" width="46" height="42" rx="5" fill="#e1e5df" stroke="#aab3ac"/><text x="351" y="426">RESET</text>
+</g>
+<text x="170" y="468" font-family="Arial, sans-serif" font-size="11" fill="#56645d" letter-spacing="1">SENSOR INPUTS  •  VFD OUTPUTS  •  BMS LINK</text>
+
+<rect x="470" y="140" width="205" height="355" rx="10" fill="#d5dbd4" stroke="#99a39c" stroke-width="2"/>
+<rect x="490" y="160" width="165" height="70" rx="6" fill="#f7f8f5" stroke="#aab3ac"/>
+<text x="505" y="182" font-family="Arial, sans-serif" font-size="10" fill="#56645d">EXHAUST VFD</text>
+<text x="505" y="212" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2a24">37.5 Hz</text>
+<rect x="490" y="246" width="165" height="70" rx="6" fill="#f7f8f5" stroke="#aab3ac"/>
+<text x="505" y="268" font-family="Arial, sans-serif" font-size="10" fill="#56645d">SUPPLY VFD</text>
+<text x="505" y="298" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2a24">32.0 Hz</text>
+<g font-family="Arial, sans-serif" font-size="11" fill="#34423a">
+<text x="492" y="352">SMOKE SENSOR  ●</text><text x="492" y="380">HEAT SENSOR   ●</text>
+<text x="492" y="408">DAMPER BUS    ●</text><text x="492" y="436">FIRE INTERLOCK ─</text>
+</g>
+<circle cx="640" cy="350" r="5" fill="#2f8f6b"/><circle cx="640" cy="378" r="5" fill="#2f8f6b"/><circle cx="640" cy="406" r="5" fill="#2f8f6b"/><circle cx="644" cy="434" r="5" fill="#e9a23b"/>
+<text x="490" y="472" font-family="Arial, sans-serif" font-size="11" fill="#56645d">BACKUP POWER READY</text>
+
+<rect x="40" y="530" width="720" height="10" rx="5" fill="#e9a23b"/>
+</svg>
