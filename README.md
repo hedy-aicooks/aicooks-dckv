@@ -35,7 +35,6 @@ truly/                        厨灵控制器 22 个专题页 + 索引（共 23 
 assets/css/style.css          样式
 assets/js/main.js             通用脚本（含表单提交）
 assets/js/calculator.js       计算器逻辑
-assets/js/translate.js        20 语言切换与记忆
 assets/images/                全部图片（含 OG 图）
 favicon.svg                   网站图标
 robots.txt                    搜索引擎抓取规则
@@ -92,15 +91,7 @@ tools/                        页面生成源码（可选上传，不影响网�
 - 字段：姓名、公司、邮箱、项目类型（New Build / Retrofit / Distributor / OEM-ODM）、排风机功率、新风功率、留言
 - 若 Web3Forms 服务不可用，脚本会自动显示一个预填好的 mailto 链接作为后备，不会丢失询盘
 
-### 多语言切换（20 种语言）
-
-应业务要求，已用最小改动恢复语言切换，不改动任何页面正文、URL 或 SEO 结构：
-
-- **入口**：页头导航与页脚各一个 `Language` 下拉框；`system-demo.html` 右下角也有一个，内嵌到 iframe 时自动隐藏。
-- **语种**：English、Chinese (Simplified)、Spanish、Hindi、Arabic、Portuguese、Bengali、Russian、Japanese、Punjabi、German、Korean、French、Italian、Persian、Turkish、Vietnamese、Telugu、Marathi、Tamil。按全球使用人数靠前且 Google 翻译可独立支持筛选。
-- **原理**：使用 Google Translate 官方元素 + `googtrans` cookie。访客选择后整页刷新并在浏览器端原地翻译，不生成新的静态页面、不改变 URL。
-- **SEO**：源 HTML 仍为纯英文，canonical 与 `hreflang="en"` 保持不变；译文只在访客浏览器里出现，不会被 Google 当成重复页面收录。如果以后需要让每种语言都参与自然排名，再单独建设 `/zh/`、`/es/` 等目录并配 hreflang。
-- **实现文件**：`tools/engine.py`（统一注入）、`assets/js/translate.js`（cookie 记忆与联动）、`assets/css/style.css`（样式与隐藏 Google 顶部横幅）。
+> 注意：原站还有 Google Translate 小组件，本站**未恢复**——它会自动生成多语言副本页面，容易被 Google 判为重复内容，反而伤害排名。如需多语言，建议改为独立 URL + hreflang 的规范做法。
 
 ---
 
@@ -262,7 +253,7 @@ tools/                        页面生成源码（可选上传，不影响网�
 - ✅ 所有站内链接指向存在的文件，所有本地图片资源存在
 - ✅ sitemap.xml 94 个 URL 全部有效（95 页减去 404）
 - ✅ Google Ads 与 GTM 代码覆盖全部页面
-- ✅ 全站源 HTML 文字与图片 alt 均为英文，无中文字符；多语言译文由浏览器端 Google Translate 运行时生成，不写入源码；产品照片沿用原站实拍图，保留原厂标签
+- ✅ 全站 HTML 文字与图片 alt 均为英文，无中文字符；产品照片沿用原站实拍图，保留原厂标签
 - ✅ 所有图片带 alt；无 `href="#"` 占位链接；无重复 id；外链无缺失 noopener
 - ✅ Web3Forms 表单与 access key 已恢复，JS 语法检查通过
 - ✅ 390px 移动端视口检查通过：汉堡菜单可见，无横向溢出
