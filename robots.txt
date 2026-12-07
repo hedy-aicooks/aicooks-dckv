@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Block nothing: all pages are intended to be indexed.
-Sitemap: https://www.aicooks-dckv.com/sitemap.xml
