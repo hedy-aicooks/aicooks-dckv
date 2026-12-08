@@ -90,14 +90,19 @@
       var name = (data.get('name') || '').toString().trim();
       var company = (data.get('company') || '').toString().trim();
       var email = (data.get('email') || '').toString().trim();
-      var ptype = (data.get('projectType') || '').toString().trim();
+      var product = (data.get('productInterest') || '').toString().trim();
+      var stage = (data.get('projectStage') || '').toString().trim();
+      var hoods = (data.get('exhaustHoods') || '').toString().trim();
+      var first = (data.get('firstDeliverable') || '').toString().trim();
       var exhaust = (data.get('exhaustPower') || '').toString().trim();
       var fresh = (data.get('freshPower') || '').toString().trim();
       var message = (data.get('message') || '').toString().trim();
       var mailBody = [
         'Name: ' + name, 'Company: ' + company, 'Email: ' + email,
-        'Project type: ' + ptype, 'Exhaust fan power (kW): ' + exhaust,
-        'Fresh air fan power (kW): ' + fresh, '', message || '(not provided)'
+        'Product interest: ' + product, 'Project stage: ' + stage,
+        'Number of exhaust hoods: ' + hoods, 'What would you like first: ' + first,
+        'Exhaust fan power (kW): ' + exhaust, 'Fresh air fan power (kW): ' + fresh,
+        '', message || '(not provided)'
       ].join('\n');
       var mailto = 'mailto:jimmy@hedy.com.cn?subject=' +
         encodeURIComponent('New Inquiry from AICOOKS Website — ' + (company || name)) +
@@ -110,11 +115,14 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (!res || !res.success) { throw new Error('Form service rejected the request'); }
-          if (status) { status.textContent = 'Thank you — your request has been sent. We will reply to ' + email + ' shortly.'; }
+          if (status) { status.textContent = 'Thank you — redirects to the confirmation page…'; }
           form.reset();
           if (typeof gtag === 'function') {
-            gtag('event', 'generate_lead', { 'event_category': 'contact', 'event_label': ptype || 'assessment' });
+            // Analytics event only. The Ads conversion is reported by the
+            // official event snippet on the thank-you page (no double count).
+            gtag('event', 'generate_lead', { 'event_category': 'contact', 'event_label': product || 'assessment' });
           }
+          window.location.href = '/thank-you.html';
         })
         .catch(function () {
           if (status) {
@@ -143,4 +151,20 @@
   // Current year in footer
   var year = document.getElementById('year');
   if (year) { year.textContent = String(new Date().getFullYear()); }
+
+  // Live demo embeds grow to their true content height. The demo posts its
+  // scrollHeight on load / resize; we match the iframe to it. This removes the
+  // nested scrolling that misaligns the caption and cards in WeChat / UC mobile.
+  window.addEventListener('message', function (event) {
+    if (!event.data || typeof event.data !== 'object') return;
+    var h = event.data.aicooksDemoHeight;
+    if (typeof h !== 'number' || h < 200 || h > 5000) return;
+    var frames = document.querySelectorAll('iframe.demo-frame');
+    for (var i = 0; i < frames.length; i++) {
+      var frame = frames[i];
+      if (frame.contentWindow === event.source) {
+        frame.style.height = h + 'px';
+      }
+    }
+  });
 })();

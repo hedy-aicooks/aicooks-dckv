@@ -35,10 +35,14 @@ truly/                        厨灵控制器 22 个专题页 + 索引（共 23 
 assets/css/style.css          样式
 assets/js/main.js             通用脚本（含表单提交）
 assets/js/calculator.js       计算器逻辑
+assets/js/projects.js         项目业绩分类筛选
+assets/css/i18n.css           多语言页面样式
 assets/images/                全部图片（含 OG 图）
+zh-CN/ ar/ ru/ ...            25 个语言目录，每目录 8 个页面
+guides/                       10 个长尾 SEO 技术指南
 favicon.svg                   网站图标
 robots.txt                    搜索引擎抓取规则
-sitemap.xml                   站点地图（94 个 URL）
+sitemap.xml                   站点地图（306 个 URL）
 CNAME                         自定义域名配置
 .nojekyll                     GitHub Pages 配置
 README.md                     本说明
@@ -75,12 +79,25 @@ tools/                        页面生成源码（可选上传，不影响网�
 
 ### Google Ads 跟踪
 
-原站的两段跟踪代码已在**全部 95 个页面**恢复，与原站 ID 完全一致：
+按 Google 官方安装指导，**全部 307 个页面**（含 200 个多语言页）的 `<head>` 中均安装标准 Google 代码：
 
-- Google Tag Manager：`GTM-KCRLK8G4`
-- Google Ads 转化跟踪：`AW-18603789026`
-- `system-demo.html` 中的跟踪做了内嵌屏蔽：当页面以 `?embed=1` 被 iframe 引用时不触发 pageview，避免同一次访问被重复计数
-- 表单提交成功后触发 `generate_lead` 事件，可用于广告转化分析
+```html
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-KCRLK8G4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GTM-KCRLK8G4');
+  gtag('config', 'AW-18603789026');
+</script>
+```
+
+- 容器 ID：`GTM-KCRLK8G4`；Google Ads 转化 ID：`AW-18603789026`（两条 config 命令都在）
+- **转化页** `/thank-you.html`：Google 代码之后紧跟联系人转化事件片段：
+  `gtag('event', 'conversion', {'send_to': 'AW-18603789026/4BVGCJHM-8YdEOKV_aZF'});`
+- 联系表单提交成功后跳转到转化页，由上页 head 里的事件片段上报转化，避免重复计数；提交时另发 `generate_lead` 分析事件
+- `system-demo.html` 以 `?embed=1` 被 iframe 内嵌时不加载跟踪，避免同一次访问被重复计数
 
 ### Web3Forms 邮件表单
 
@@ -88,10 +105,19 @@ tools/                        页面生成源码（可选上传，不影响网�
 
 - 提交端点：`https://api.web3forms.com/submit`
 - Access key：`5befd1ff-9cb9-48b8-8c54-34ddc913381e`
-- 字段：姓名、公司、邮箱、项目类型（New Build / Retrofit / Distributor / OEM-ODM）、排风机功率、新风功率、留言
+- 字段：姓名、公司、邮箱、**Product interest**（DCKV / Zoning / Truly Controller / Not sure yet）、**Project stage**（Concept design / Tender / Retrofit feasibility / Procurement）、**Number of exhaust hoods**（1–3 / 4–10 / 11–30 / 30+）、**What would you like first?**（Technical proposal / Budget quotation / Savings assessment / Sample and certification documents）、排风机功率（选填）、新风功率（选填）、留言
 - 若 Web3Forms 服务不可用，脚本会自动显示一个预填好的 mailto 链接作为后备，不会丢失询盘
 
-> 注意：原站还有 Google Translate 小组件，本站**未恢复**——它会自动生成多语言副本页面，容易被 Google 判为重复内容，反而伤害排名。如需多语言，建议改为独立 URL + hreflang 的规范做法。
+### 多语言静态页面（26 种语言）
+
+不再是浏览器端翻译插件，而是**真正的独立静态页面**，可被 Google 收录：
+
+- **语言**：English、简体中文、繁體中文、العربية、Русский、Français、Español、Tiếng Việt、ไทย、Filipino、日本語、한국어、Bahasa Indonesia、Bahasa Melayu、தமிழ்、हिन्दी、Қазақша、Հայերեն、فارسی、Български、Српски、Deutsch、Svenska、Suomi、Nederlands、Türkçe
+- **URL**：每种语言一个目录，如 `/zh-CN/`、`/ar/`、`/fr/`；阿拉伯语与波斯语为 RTL 从右向左布局
+- **页面**：每种语言 8 个核心页（首页、About、DCKV、Zoning、Truly、Systems、Calculator、Contact），共 200 个多语言页面
+- **SEO**：每页独立 title / description / canonical，26 语种 hreflang 互链 + x-default；JSON-LD `inLanguage` 与 `og:locale` 正确
+- **切换器**：页头下拉框，切换时跳转到当前页面的对应语言版本
+- **英文站**所有页面也带 26 语种 hreflang 互链，主语言为 x-default
 
 ---
 
@@ -103,12 +129,14 @@ tools/                        页面生成源码（可选上传，不影响网�
 - **首页、What is DCKV、How it works、博客文章**中的原理图位置已改为内嵌该动态演示（iframe），点击 "Open full demo" 可打开完整视图。
 - 演示页带独立 SEO 元信息并已加入 sitemap；导航与页脚均已加入 "Live demo" 入口。
 - 演示页支持 `?embed=1`（内嵌模式）和 `?compact=1`（精简模式）。
+- 原理图和 iframe 已按固定比例重排：首页内嵌框不再出现大块空白；移动端自动切换精简模式并收紧高度，控制区在完整演示页中依次堆叠，不再横向溢出。
+- **手机浏览器错位修复**：演示页在 `?embed=1` 下会把真实内容高度回传父页面，iframe 自动伸缩以完整容纳内容，消除了微信 / UC 浏览器中说明文字压住数据卡片、内容被裁切的问题；移动端内嵌只保留原理图 + 8 张实时数据卡，隐藏长分析面板，避免嵌套滚动。
 
 > 该页面由你提供的 `DCKV_Integrated_Kitchen_Ventilation_Demo_EN.html` 原样转换而来，动态逻辑与显示盒效果完整保留。
 
 ---
 
-## 四、内容矩阵（94 个可抓取页面）
+## 四、内容矩阵（306 个可抓取页面）
 
 | 类别 | 页面 | 覆盖内容 |
 |------|------|---------|
@@ -129,7 +157,15 @@ tools/                        页面生成源码（可选上传，不影响网�
 
 基于附件 `1_厨灵金尊.pdf`（扫描版产品册，逐页渲染读取）与 `Truly Controller Premium.jpg` 实拍图，新增 `/truly/premium/` 产品中心 + 13 个专题页。产品事实：金色拉丝防指纹 304 不锈钢箱体、彩色触控屏、紧凑机身（505 × 300 × 170 mm）、JZ 系列 6 款型号、八项内置功能（直连风机/新风/净化器/消防联动/定时/通讯/智能变频/环保材质）、按需调节输出功率节电 20–50%、软启停减少皮带轴承磨损、六模块架构（电源管理/变频控制/中央处理/时钟控制/新风功能/接口管理）、2 路数字输入与 2 路控制继电器可选、三相 380 V 与单相 220 V 接线。主图保留原实拍产品，中文标签与中文 HMI 已处理为英文版本，保证全站英文。每页独立 SEO 元信息 + Product/TechArticle/FAQPage 结构化数据。
 
-案例页参考了附件 `七喜智能_部分项目业绩表.xlsx`（73 条真实项目），在 `projects.html` 与 `truly/projects.html` 中按酒店/高校/政府/医院/企业/海外分类呈现。
+案例页参考了附件 `七喜智能_部分项目业绩表.xlsx`（73 条真实项目），已在 `projects.html` 中加入**完整英文业绩表**：73 行逐条列出，覆盖酒店/学校/职校/政府/医院/金融/工业/科研/能源/文旅/海外等 16 个行业，顶部提供按行业筛选按钮，由 `assets/js/projects.js` 驱动。
+
+### About AICOOKS 母公司信息（本次新增）
+
+`about.html` 已重写并加入：HEDY Group（1997 年成立，广州黄埔区，云埔工业园约 133,334 m² 占地 / 200,000 m² 建筑面积）、Guangzhou HEDY Intelligent Equipment Co., Ltd.（AICOOKS 运营主体，2014-10-16 成立，注册资本 1200 万元，法定代表人 Gao Bin，经营状态存续）、三级公司结构图、PCB 贴片→组装→测试→现场应用的制造流程、客户价值、认证与三大控制方案。工商信息表格注明需以最新营业执照核对；已加入 AboutPage + parentOrganization 结构化数据。
+
+### 长尾 SEO 技术指南（本次新增）
+
+针对“自然搜索流量弱”的短板，新增 `guides/` 下 10 个长尾关键词落地页：排风机运行成本、DCKV 回收期、现有厨房改造、烟罩传感器、负压原理、VFD vs 定速、通风标准、酒店节能、食堂厨房、三种控制方案对比。每页含 TechArticle 结构化数据、内嵌动态演示、相关链接。
 
 ### 三大产品线（本次重构）
 
@@ -247,14 +283,18 @@ tools/                        页面生成源码（可选上传，不影响网�
 
 ## 八、验证记录
 
-- ✅ 95 个 HTML 页面，95 个**唯一** title、95 个**唯一** description、95 个 canonical
-- ✅ 每页恰好 1 个 H1（演示页除外，它是独立应用）
+- ✅ 307 个 HTML 页面（107 英文含转化页 + 200 多语言），307 个**唯一** canonical
+- ✅ 每页独立 title / description；每页恰好 1 个 H1（演示页除外）
 - ✅ 所有 JSON-LD 结构化数据通过 JSON 解析
 - ✅ 所有站内链接指向存在的文件，所有本地图片资源存在
-- ✅ sitemap.xml 94 个 URL 全部有效（95 页减去 404）
-- ✅ Google Ads 与 GTM 代码覆盖全部页面
-- ✅ 全站 HTML 文字与图片 alt 均为英文，无中文字符；产品照片沿用原站实拍图，保留原厂标签
+- ✅ sitemap.xml 306 个 URL 全部有效（307 页减去 404）
+- ✅ 每页 26 语种 hreflang + x-default 互链完整；RTL 语言 dir=rtl 正确
+- ✅ 标准 Google 代码（gtag.js + GTM config + AW config）覆盖全部 307 页；转化页事件片段位置正确
+- ✅ 英文站 HTML 文字与图片 alt 均为英文；多语言页按对应语言渲染，产品照片沿用原站实拍图
 - ✅ 所有图片带 alt；无 `href="#"` 占位链接；无重复 id；外链无缺失 noopener
-- ✅ Web3Forms 表单与 access key 已恢复，JS 语法检查通过
-- ✅ 390px 移动端视口检查通过：汉堡菜单可见，无横向溢出
-- ✅ 本地 HTTP 预览：全部抽样页面返回 200
+- ✅ Web3Forms 表单与 access key 已恢复，新字段已接入，JS 语法检查通过
+- ✅ 73 条中英对照项目业绩已加入 projects.html，可按行业筛选
+- ✅ 10 个长尾 SEO 技术指南已加入 guides/
+- ✅ 390px 移动端抽样 21 页零横向溢出，含阿拉伯语/波斯语 RTL 页
+- ✅ Live demo iframe 自动匹配内容高度，微信/UC 浏览器无错位遮挡
+- ✅ 本地 HTTP 预览：全部 307 页 + 资源返回 200
