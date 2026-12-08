@@ -99,18 +99,25 @@
   @keyframes flick { from { transform:scaleY(.82); } to { transform:scaleY(1.12); } }
 
 
-/* ===== Embed / responsive integration (added by site build) ===== */
+/* ===== Embed / responsive integration =====
+   In embeds the iframe is sized from the true content height. Never use
+   min-height:100% here: it grows with the iframe and creates a feedback loop
+   that inflates the frame and leaves empty space below the schematic. */
 html, body { height: 100%; }
-body.embed .app { height: auto; min-height: 100%; padding: 8px; gap: 6px; }
+body.embed, body.compact { height: auto; }
+body.embed .app, body.compact .app { height: auto; min-height: 0; padding: 8px; gap: 6px; }
 body.embed header, body.embed footer { display: none; }
 body.embed .stage { padding: 6px; }
+/* Embedded frames show only the schematic, live mode and metric cards.
+   Long analytics panels belong on the full demo page, not inside an iframe. */
+body.embed .panel, body.embed .log, body.embed .controls { display: none !important; }
 body.compact aside { display: none; }
 body.compact main { grid-template-columns: 1fr; }
-body.compact .app { height: auto; min-height: 100%; padding: 4px; }
 body.compact .stage { padding: 4px; }
 body.compact .caption { min-height: 56px; font-size: 12px; }
 @media (max-width: 980px) {
-  .app { height: auto; min-height: 100vh; }
+  body:not(.embed):not(.compact) { height: auto; }
+  body:not(.embed):not(.compact) .app { height: auto; min-height: 100vh; }
   main { grid-template-columns: 1fr; }
   aside { overflow: visible; max-height: none; }
   .stage svg { min-height: 0; }
@@ -119,9 +126,6 @@ body.compact .caption { min-height: 56px; font-size: 12px; }
   h1 { white-space: normal; font-size: 15px; }
   .sub { text-align: left; }
   .stage svg { min-height: 0; }
-  /* Mobile embeds: keep the schematic and the live metric cards only.
-     Long analytics panels create nested scrolling inside the host page. */
-  body.embed .panel, body.embed .log, body.embed .controls { display: none !important; }
   body.embed .app { padding: 4px; gap: 6px; }
   body.embed .metrics { gap: 5px; }
   body.embed .card { padding: 5px 8px; }
@@ -702,22 +706,22 @@ body.compact .stage { min-height: 0; }
    and metric cards on WeChat / UC mobile browsers. */
 (function () {
   if (!/[?&]embed=1/.test(location.search)) return;
-  var last = 0;
+  var last = -1;
+  function measure() {
+    // Measure the app box itself, not documentElement (which grows with the
+    // iframe and caused a feedback loop). Add a small breathing margin.
+    var app = document.querySelector('.app');
+    return Math.ceil((app ? app.getBoundingClientRect().height : 0)) + 4;
+  }
   function report(force) {
-    var h = Math.ceil(document.documentElement.scrollHeight) + 2;
-    if (h > 0 && (force === true || Math.abs(h - last) > 2)) {
+    var h = measure();
+    if (h > 0 && (force === true || h !== last)) {
       last = h;
       try { window.parent.postMessage({ aicooksDemoHeight: h }, '*'); } catch (e) {}
     }
   }
-  window.addEventListener('load', function () { report(true); setTimeout(report, 600); });
+  window.addEventListener('load', function () { report(true); setTimeout(report, 500); setTimeout(report, 1500); });
   window.addEventListener('resize', function () { report(true); });
-  if (window.ResizeObserver) {
-    try { new ResizeObserver(function () { report(true); }).observe(document.body); } catch (e) {}
-  }
-  /* Repeat periodically so a parent that attached its listener late still
-     receives the current height. */
-  setInterval(function () { report(true); }, 1200);
 })();
 </script>
 </body>

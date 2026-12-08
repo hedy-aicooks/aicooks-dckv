@@ -163,7 +163,8 @@
     for (var i = 0; i < frames.length; i++) {
       var frame = frames[i];
       if (frame.contentWindow === event.source) {
-        frame.style.height = h + 'px';
+        var current = parseInt(frame.style.height, 10) || 0;
+        if (Math.abs(current - h) > 4) { frame.style.height = h + 'px'; }
       }
     }
   });
