@@ -2,15 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) — GTM-KCRLK8G4 + Google Ads AW-18603789026.
-     Suppressed inside iframe embeds so a pageview is not counted twice. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Interactive AICOOKS DCKV kitchen ventilation demo: watch 3 hoods, 10 dampers, 20 sensors, UV lamps and the smart control box respond to live cooking load, with real-time energy savings.">
+<link rel="canonical" href="https://www.aicooks-dckv.com/system-demo.html">
+<link rel="alternate" hreflang="en" href="https://www.aicooks-dckv.com/system-demo.html">
+<link rel="alternate" hreflang="x-default" href="https://www.aicooks-dckv.com/system-demo.html">
+<title>AICOOKS DCKV — Integrated Kitchen Ventilation System | Live Project Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#f1f5f9; color:#1f2937; }
+  .app { max-width:1800px; margin:0 auto; padding:12px 16px 8px; height:100vh; display:flex; flex-direction:column; gap:9px; }
+  header { display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:7px; gap:12px; }
+  h1 { font-size:18px; font-weight:600; margin:0; color:#0c447c; white-space:nowrap; }
+  .sub { font-size:11px; color:#64748b; text-align:right; }
+  main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 425px; gap:12px; min-height:0; }
+  .stage { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:8px; display:flex; flex-direction:column; min-height:0; }
+  .stage svg { width:100%; flex:1; min-height:0; }
+  .caption { background:#e6f1fb; border-left:4px solid #185fa5; border-radius:6px; padding:8px 12px; font-size:12.5px; line-height:1.45; color:#0c447c; min-height:52px; }
+  .caption.fire { background:#fcebeb; border-left-color:#a32d2d; color:#791f1f; }
+  aside { display:flex; flex-direction:column; gap:7px; min-height:0; overflow-y:auto; padding-right:3px; }
+  aside::-webkit-scrollbar { width:5px; }
+  aside::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:3px; }
+  .modebar { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:7px 10px; display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:600; color:#334155; }
+  .badge { padding:3px 9px; border-radius:12px; background:#e1f5ee; color:#085041; font-weight:600; font-size:11px; }
+  .badge.fire { background:#fcebeb; color:#a32d2d; }
+  .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+  .card { background:#fff; border:1px solid #cbd5e1; border-radius:9px; padding:6px 9px; }
+  .label { font-size:10.5px; color:#64748b; }
+  .value { font-size:19px; font-weight:600; color:#0c447c; line-height:1.2; }
+  .unit { font-size:10.5px; color:#64748b; font-weight:400; }
+  .saving { background:#e1f5ee; border-color:#0f6e56; }
+  .saving .value { color:#085041; }
+  .panel { background:#fff; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; }
+  .panel h3 { margin:0 0 6px; font-size:11.5px; font-weight:700; color:#0c447c; letter-spacing:.2px; display:flex; justify-content:space-between; }
+  .panel h3 span { font-size:9.5px; font-weight:400; color:#94a3b8; }
+  .big { display:grid; grid-template-columns:1.35fr 1fr; gap:6px; margin-bottom:6px; }
+  .bigcard { border:1px solid #0f6e56; background:#e1f5ee; border-radius:8px; padding:7px 9px; }
+  .bigcard .lbl { font-size:10px; color:#085041; font-weight:600; }
+  .bigcard .num { font-size:24px; font-weight:700; color:#085041; line-height:1.15; }
+  .bigcard .num small { font-size:12px; font-weight:600; }
+  .kv { display:grid; grid-template-columns:1fr auto; gap:3px 8px; font-size:10.5px; color:#475569; }
+  .kv b { color:#0c447c; font-weight:600; }
+  .usage { margin:6px 0 4px; }
+  .usage .urow { display:grid; grid-template-columns:58px 1fr 84px; align-items:center; gap:6px; font-size:10px; color:#475569; margin-bottom:4px; }
+  .utrack { height:10px; background:#e2e8f0; border-radius:5px; overflow:hidden; }
+  .utrack i { display:block; height:100%; border-radius:5px; }
+  .model { font-size:9.5px; color:#94a3b8; line-height:1.5; border-top:1px dashed #e2e8f0; margin-top:6px; padding-top:5px; }
+  .drow { display:grid; grid-template-columns:26px 1fr 36px 14px; align-items:center; gap:5px; font-size:10px; margin-bottom:3px; }
+  .bar { height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:#185fa5; width:0%; }
+  .uvdot { width:8px; height:8px; border-radius:50%; background:#cbd5e1; }
+  .uvdot.on { background:#ef9f27; }
+  .prof { font-size:9.5px; }
+  .prow { display:grid; grid-template-columns:1.45fr .55fr .5fr .95fr; gap:4px; padding:2px 3px; border-radius:3px; color:#475569; }
+  .prow.head { color:#94a3b8; font-size:9px; border-bottom:1px solid #e2e8f0; }
+  .prow.active { background:#e6f1fb; color:#0c447c; font-weight:600; }
+  canvas { width:100%; height:100px; }
+  .legend { display:flex; flex-wrap:wrap; gap:9px; font-size:10px; color:#64748b; margin-top:3px; }
+  .legend span { display:flex; align-items:center; gap:3px; }
+  .sw { width:11px; height:7px; border-radius:2px; display:inline-block; }
+  .log { background:#fff; border:1px solid #cbd5e1; border-radius:9px; padding:7px 10px; font-size:10.5px; color:#475569; min-height:34px; line-height:1.5; }
+  .controls { background:#fff; border:1px solid #cbd5e1; border-radius:9px; padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+  .row { display:flex; align-items:center; gap:6px; font-size:11px; flex-wrap:wrap; }
+  button { border:1px solid #94a3b8; background:#fff; color:#1f2937; border-radius:6px; padding:5px 9px; font-size:10.5px; cursor:pointer; }
+  button:hover { background:#e6f1fb; border-color:#185fa5; }
+  button.danger { border-color:#a32d2d; color:#791f1f; }
+  input[type=range] { flex:1; min-width:90px; accent-color:#185fa5; }
+  footer { font-size:10px; color:#94a3b8; text-align:center; }
+  .sig { stroke-dasharray:5 5; }
+  .flame { transform-box:fill-box; transform-origin:center bottom; animation:flick .9s ease-in-out infinite alternate; }
+  @keyframes flick { from { transform:scaleY(.82); } to { transform:scaleY(1.12); } }
+
+/* ===== Site integration =====
+   Full page keeps the original flex:1 schematic (large and detailed).
+   Embedded frames hide the analytics sidebar and let the host size the iframe.
+   Compact embeds (narrow home-page column) show a legible status panel instead
+   of squeezing a 900-unit schematic into ~380px. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.embed, body.compact { height: auto; }
+body.embed .app, body.compact .app { height: auto; min-height: 0; padding: 8px; gap: 6px; }
+body.embed header, body.embed footer { display: none; }
+body.embed main { display: block; }
+body.embed .stage { min-height: 0; padding: 6px; }
+body.embed .stage svg { width: 100%; height: auto; flex: none; display: block; aspect-ratio: 900 / 620; }
+body.compact .stage svg { width: 100%; height: auto; flex: none; display: block; aspect-ratio: 900 / 620; }
+body.embed .panel, body.embed .log, body.embed .controls { display: none !important; }
+body.embed .caption { min-height: 44px; }
+body.embed aside { margin-top: 6px; overflow: visible; max-height: none; }
+body.embed .metrics { grid-template-columns: repeat(4, 1fr); }
+/* Compact: keep the original animated kitchen schematic visible. */
+body.compact .stage { display: flex; }
+body.compact main { display: block; }
+body.compact aside { margin: 0; }
+body.compact .modebar { margin-bottom: 6px; }
+body.compact .metrics { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+body.compact .card { padding: 5px 8px; }
+body.compact .value { font-size: 17px; }
+body.compact .caption { min-height: 44px; font-size: 11px; }
+.compact-flow { display: none !important; }
+body.compact .modebar { font-size:11px; }
+body.compact .badge { font-size:10px; padding:2px 7px; }
+/* Exit button: available on the full page and inside embeds (click-through). */
+.demo-exit { position:fixed; top:10px; right:14px; z-index:50; display:inline-flex; align-items:center; gap:5px;
+  background:#0c447c; color:#fff; border:1px solid #0c447c; border-radius:999px; padding:6px 12px;
+  font-size:11px; font-weight:600; text-decoration:none; box-shadow:0 2px 8px rgba(12,68,124,.2); }
+.demo-exit:hover { background:#185fa5; border-color:#185fa5; }
+body.embed .demo-exit { display: none; }
+@media (max-width:620px) { .demo-exit { top:6px; right:8px; font-size:10px; padding:4px 9px; } }
+@media (max-width: 980px) {
+  body:not(.embed):not(.compact) { height: auto; }
+  body:not(.embed):not(.compact) .app { height: auto; min-height: 100vh; }
+  body:not(.embed):not(.compact) main { grid-template-columns: 1fr; }
+  body:not(.embed):not(.compact) aside { overflow: visible; max-height: none; }
+}
+@media (max-width: 620px) {
+  h1 { white-space: normal; font-size: 15px; }
+  .sub { text-align: left; }
+  body.embed .metrics { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+<!-- Google tag: suppressed inside iframe embeds to avoid duplicate pageviews -->
 <script>
 (function () {
   if (/[?&]embed=1/.test(location.search)) return;
-  var tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-KCRLK8G4';
-  document.head.appendChild(tag);
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-KCRLK8G4';
+  document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
@@ -18,198 +136,90 @@
   window.gtag('config', 'AW-18603789026');
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AICOOKS DCKV Live Demo | Interactive Kitchen Ventilation Schematic</title>
-<meta name="description" content="Interactive AICOOKS DCKV system demo: watch 3 hoods, 10 motorised dampers, 20 sensors, UV lamps and the smart control box respond to live cooking load, with real-time energy savings.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://www.aicooks-dckv.com/system-demo.html">
-<link rel="alternate" hreflang="en" href="https://www.aicooks-dckv.com/system-demo.html">
-<link rel="alternate" hreflang="x-default" href="https://www.aicooks-dckv.com/system-demo.html">
-<meta property="og:type" content="website">
-<meta property="og:title" content="AICOOKS DCKV Live Demo | Interactive Kitchen Ventilation Schematic">
-<meta property="og:description" content="Watch demand-controlled kitchen ventilation respond in real time — fans, dampers, sensors, UV and BMS.">
-<meta property="og:url" content="https://www.aicooks-dckv.com/system-demo.html">
-<meta property="og:image" content="https://www.aicooks-dckv.com/assets/images/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#e7eef2; color:#102a3d; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  .app { max-width:1800px; margin:0 auto; padding:12px 16px 8px; height:100vh; display:flex; flex-direction:column; gap:9px; }
-  header { display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid #c2d4de; padding-bottom:7px; gap:12px; }
-  h1 { font-size:18px; font-weight:600; margin:0; color:#0b2239; white-space:nowrap; }
-  .sub { font-size:11px; color:#5c7382; text-align:right; }
-  main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) 425px; gap:12px; min-height:0; }
-  .stage { background:#fff; border:1px solid #c2d4de; border-radius:12px; padding:8px; display:flex; flex-direction:column; min-height:0; }
-  .stage svg { width:100%; height:auto; flex:none; display:block; aspect-ratio:900 / 620; }
-  .caption { background:#e4f2fa; border-left:4px solid #2b9fd4; border-radius:6px; padding:8px 12px; font-size:12.5px; line-height:1.45; color:#0b2239; min-height:52px; }
-  .caption.fire { background:#fcebeb; border-left-color:#a32d2d; color:#791f1f; }
-  aside { display:flex; flex-direction:column; gap:7px; min-height:0; overflow-y:auto; padding-right:3px; }
-  aside::-webkit-scrollbar { width:5px; }
-  aside::-webkit-scrollbar-thumb { background:#c2d4de; border-radius:3px; }
-  .modebar { background:#fff; border:1px solid #c2d4de; border-radius:10px; padding:7px 10px; display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:600; color:#1b3748; }
-  .badge { padding:3px 9px; border-radius:12px; background:#e5f4ec; color:#156b52; font-weight:600; font-size:11px; }
-  .badge.fire { background:#fcebeb; color:#a32d2d; }
-  .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
-  .card { background:#fff; border:1px solid #c2d4de; border-radius:9px; padding:6px 9px; }
-  .label { font-size:10.5px; color:#5c7382; }
-  .value { font-size:19px; font-weight:600; color:#0b2239; line-height:1.2; }
-  .unit { font-size:10.5px; color:#5c7382; font-weight:400; }
-  .saving { background:#e5f4ec; border-color:#137a59; }
-  .saving .value { color:#156b52; }
-  .panel { background:#fff; border:1px solid #c2d4de; border-radius:9px; padding:8px 10px; }
-  .panel h3 { margin:0 0 6px; font-size:11.5px; font-weight:700; color:#0b2239; letter-spacing:.2px; display:flex; justify-content:space-between; }
-  .panel h3 span { font-size:9.5px; font-weight:400; color:#94aab7; }
-  .big { display:grid; grid-template-columns:1.35fr 1fr; gap:6px; margin-bottom:6px; }
-  .bigcard { border:1px solid #137a59; background:#e5f4ec; border-radius:8px; padding:7px 9px; }
-  .bigcard .lbl { font-size:10px; color:#156b52; font-weight:600; }
-  .bigcard .num { font-size:24px; font-weight:700; color:#156b52; line-height:1.15; }
-  .bigcard .num small { font-size:12px; font-weight:600; }
-  .kv { display:grid; grid-template-columns:1fr auto; gap:3px 8px; font-size:10.5px; color:#345063; }
-  .kv b { color:#0b2239; font-weight:600; }
-  .usage { margin:6px 0 4px; }
-  .usage .urow { display:grid; grid-template-columns:58px 1fr 84px; align-items:center; gap:6px; font-size:10px; color:#345063; margin-bottom:4px; }
-  .utrack { height:10px; background:#e7eef2; border-radius:5px; overflow:hidden; }
-  .utrack i { display:block; height:100%; border-radius:5px; }
-  .model { font-size:9.5px; color:#94aab7; line-height:1.5; border-top:1px dashed #e7eef2; margin-top:6px; padding-top:5px; }
-  .drow { display:grid; grid-template-columns:26px 1fr 36px 14px; align-items:center; gap:5px; font-size:10px; margin-bottom:3px; }
-  .bar { height:6px; background:#e7eef2; border-radius:3px; overflow:hidden; }
-  .bar > i { display:block; height:100%; background:#2b9fd4; width:0%; }
-  .uvdot { width:8px; height:8px; border-radius:50%; background:#c2d4de; }
-  .uvdot.on { background:#ef9f27; }
-  .prof { font-size:9.5px; }
-  .prow { display:grid; grid-template-columns:1.45fr .55fr .5fr .95fr; gap:4px; padding:2px 3px; border-radius:3px; color:#345063; }
-  .prow.head { color:#94aab7; font-size:9px; border-bottom:1px solid #e7eef2; }
-  .prow.active { background:#e4f2fa; color:#0b2239; font-weight:600; }
-  canvas { width:100%; height:100px; }
-  .legend { display:flex; flex-wrap:wrap; gap:9px; font-size:10px; color:#5c7382; margin-top:3px; }
-  .legend span { display:flex; align-items:center; gap:3px; }
-  .sw { width:11px; height:7px; border-radius:2px; display:inline-block; }
-  .log { background:#fff; border:1px solid #c2d4de; border-radius:9px; padding:7px 10px; font-size:10.5px; color:#345063; min-height:34px; line-height:1.5; }
-  .controls { background:#fff; border:1px solid #c2d4de; border-radius:9px; padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
-  .row { display:flex; align-items:center; gap:6px; font-size:11px; flex-wrap:wrap; }
-  button { border:1px solid #94aab7; background:#fff; color:#102a3d; border-radius:6px; padding:5px 9px; font-size:10.5px; cursor:pointer; }
-  button:hover { background:#e4f2fa; border-color:#2b9fd4; }
-  button.danger { border-color:#a32d2d; color:#791f1f; }
-  input[type=range] { flex:1; min-width:90px; accent-color:#2b9fd4; }
-  footer { font-size:10px; color:#94aab7; text-align:center; }
-  .sig { stroke-dasharray:5 5; }
-  .flame { transform-box:fill-box; transform-origin:center bottom; animation:flick .9s ease-in-out infinite alternate; }
-  @keyframes flick { from { transform:scaleY(.82); } to { transform:scaleY(1.12); } }
-
-
-/* ===== Embed / responsive integration =====
-   In embeds the iframe is sized from the true content height. Never use
-   min-height:100% here: it grows with the iframe and creates a feedback loop
-   that inflates the frame and leaves empty space below the schematic. */
-html, body { height: 100%; }
-body.embed, body.compact { height: auto; }
-body.embed .app, body.compact .app { height: auto; min-height: 0; padding: 8px; gap: 6px; }
-body.embed header, body.embed footer { display: none; }
-body.embed .stage { padding: 6px; }
-/* Embedded frames show only the schematic, live mode and metric cards.
-   Long analytics panels belong on the full demo page, not inside an iframe. */
-body.embed .panel, body.embed .log, body.embed .controls { display: none !important; }
-body.compact aside { display: none; }
-body.compact main { grid-template-columns: 1fr; }
-body.compact .stage { padding: 4px; }
-body.compact .caption { min-height: 56px; font-size: 12px; }
-@media (max-width: 980px) {
-  body:not(.embed):not(.compact) { height: auto; }
-  body:not(.embed):not(.compact) .app { height: auto; min-height: 100vh; }
-  main { grid-template-columns: 1fr; }
-  aside { overflow: visible; max-height: none; }
-  .stage svg { min-height: 0; }
-}
-@media (max-width: 620px) {
-  h1 { white-space: normal; font-size: 15px; }
-  .sub { text-align: left; }
-  .stage svg { min-height: 0; }
-  body.embed .app { padding: 4px; gap: 6px; }
-  body.embed .metrics { gap: 5px; }
-  body.embed .card { padding: 5px 8px; }
-  body.embed .value { font-size: 17px; }
-}
-body.compact .stage svg { min-height: 0; }
-body.compact main { min-height: 0; }
-body.compact .stage { min-height: 0; }
-
-</style>
 </head>
 <body>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  if (p.get('embed') === '1') document.body.classList.add('embed');
+  if (p.get('compact') === '1') document.body.classList.add('compact');
+})();
+</script>
+<a class="demo-exit" href="/" target="_top" title="Exit the live demo and return to the AICOOKS website">✕ Exit demo</a>
+<div class="compact-flow"><b>Live control loop</b><br>Hood sensors → AICOOKS control box → exhaust VFD + supply controller → fans modulate to the cooking load. BMS and fire interlock monitored live.</div>
 <div class="app">
   <header>
     <h1>AICOOKS DCKV · Integrated Kitchen Ventilation System — Live Project Demo</h1>
     <div class="sub">3 hoods / 10 motorized dampers / 20 IR + smoke sensors / Exhaust 22 kW + Supply 18.5 kW / UV 1-to-1 / BMS / Fire interlock<br>Energy model per AICOOKS_DCKV_Calculator_V0825</div>
   </header>
+
   <main>
     <section class="stage">
       <svg id="schematic" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live schematic of integrated commercial kitchen ventilation system">
         <defs>
-          <marker id="ab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#2b9fd4"/></marker>
+          <marker id="ab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#185fa5"/></marker>
           <marker id="ao" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#d85a30"/></marker>
           <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a32d2d"/></marker>
         </defs>
-        <rect x="0" y="0" width="900" height="620" rx="12" fill="#f2f6f8"/>
-        <g stroke="#e7eef2" stroke-width="1">
+        <rect x="0" y="0" width="900" height="620" rx="12" fill="#f8fafc"/>
+        <g stroke="#e2e8f0" stroke-width="1">
           <path d="M40 60 H860 M40 110 H860 M40 160 H860 M40 210 H860 M40 260 H860 M40 310 H860 M40 360 H860 M40 410 H860 M40 460 H860 M40 510 H860 M40 560 H860"/>
           <path d="M60 40 V580 M140 40 V580 M220 40 V580 M300 40 V580 M380 40 V580 M460 40 V580 M540 40 V580 M620 40 V580 M700 40 V580 M780 40 V580 M860 40 V580"/>
         </g>
 
-        <text x="26" y="30" font-size="12" fill="#345063" font-weight="600">EXHAUST MAIN · 22 kW · UV PURIFICATION</text>
-        <path d="M90 190 V125 H790" stroke="#94aab7" stroke-width="26" fill="none" stroke-linejoin="round"/>
-        <path d="M330 190 V125 M570 190 V125" stroke="#94aab7" stroke-width="20" fill="none"/>
-        <path d="M90 190 V125 H790" stroke="#e7eef2" stroke-width="17" fill="none" stroke-linejoin="round"/>
-        <path d="M330 190 V125 M570 190 V125" stroke="#e7eef2" stroke-width="12" fill="none"/>
-        <path id="exFlow" d="M90 185 V125 H788" stroke="#2b9fd4" stroke-width="3" stroke-dasharray="10 12" fill="none"/>
+        <text x="26" y="30" font-size="12" fill="#475569" font-weight="600">EXHAUST MAIN · 22 kW · UV PURIFICATION</text>
+        <path d="M90 190 V125 H790" stroke="#94a3b8" stroke-width="26" fill="none" stroke-linejoin="round"/>
+        <path d="M330 190 V125 M570 190 V125" stroke="#94a3b8" stroke-width="20" fill="none"/>
+        <path d="M90 190 V125 H790" stroke="#e2e8f0" stroke-width="17" fill="none" stroke-linejoin="round"/>
+        <path d="M330 190 V125 M570 190 V125" stroke="#e2e8f0" stroke-width="12" fill="none"/>
+        <path id="exFlow" d="M90 185 V125 H788" stroke="#185fa5" stroke-width="3" stroke-dasharray="10 12" fill="none"/>
 
-        <rect x="745" y="106" width="72" height="40" rx="5" fill="#fff" stroke="#137a59" stroke-width="2"/>
-        <text x="781" y="102" text-anchor="middle" font-size="9.5" fill="#137a59">UV lamp bank</text>
+        <rect x="745" y="106" width="72" height="40" rx="5" fill="#fff" stroke="#0f6e56" stroke-width="2"/>
+        <text x="781" y="102" text-anchor="middle" font-size="9.5" fill="#0f6e56">UV lamp bank</text>
         <g id="uvLamps"></g>
 
-        <circle cx="850" cy="126" r="27" fill="#fff" stroke="#2b9fd4" stroke-width="3"/>
+        <circle cx="850" cy="126" r="27" fill="#fff" stroke="#185fa5" stroke-width="3"/>
         <g id="exFan">
-          <path d="M850 126 Q858 104 872 112 Q866 130 850 126" fill="#2b9fd4" opacity=".85"/>
-          <path d="M850 126 Q872 134 866 150 Q848 144 850 126" fill="#2b9fd4" opacity=".85"/>
-          <path d="M850 126 Q842 148 828 140 Q834 122 850 126" fill="#2b9fd4" opacity=".85"/>
-          <path d="M850 126 Q828 118 834 102 Q852 108 850 126" fill="#2b9fd4" opacity=".85"/>
+          <path d="M850 126 Q858 104 872 112 Q866 130 850 126" fill="#185fa5" opacity=".85"/>
+          <path d="M850 126 Q872 134 866 150 Q848 144 850 126" fill="#185fa5" opacity=".85"/>
+          <path d="M850 126 Q842 148 828 140 Q834 122 850 126" fill="#185fa5" opacity=".85"/>
+          <path d="M850 126 Q828 118 834 102 Q852 108 850 126" fill="#185fa5" opacity=".85"/>
         </g>
-        <circle cx="850" cy="126" r="7" fill="#2b9fd4"/>
-        <text x="850" y="168" text-anchor="middle" font-size="10" fill="#0b2239">Exhaust fan 22 kW</text>
-        <path d="M878 126 H896" stroke="#2b9fd4" stroke-width="3" marker-end="url(#ab)"/>
+        <circle cx="850" cy="126" r="7" fill="#185fa5"/>
+        <text x="850" y="168" text-anchor="middle" font-size="10" fill="#0c447c">Exhaust fan 22 kW</text>
+        <path d="M878 126 H896" stroke="#185fa5" stroke-width="3" marker-end="url(#ab)"/>
 
-        <g fill="#c2d4de" stroke="#5c7382" stroke-width="2">
+        <g fill="#cbd5e1" stroke="#64748b" stroke-width="2">
           <path d="M60 190 L260 190 L240 226 L80 226 Z"/>
           <path d="M300 190 L500 190 L480 226 L320 226 Z"/>
           <path d="M540 190 L740 190 L720 226 L560 226 Z"/>
         </g>
-        <text x="160" y="184" text-anchor="middle" font-size="10" fill="#345063">Hood A · 4 dampers</text>
-        <text x="400" y="184" text-anchor="middle" font-size="10" fill="#345063">Hood B · 3 dampers</text>
-        <text x="640" y="184" text-anchor="middle" font-size="10" fill="#345063">Hood C · 3 dampers</text>
+        <text x="160" y="184" text-anchor="middle" font-size="10" fill="#475569">Hood A · 4 dampers</text>
+        <text x="400" y="184" text-anchor="middle" font-size="10" fill="#475569">Hood B · 3 dampers</text>
+        <text x="640" y="184" text-anchor="middle" font-size="10" fill="#475569">Hood C · 3 dampers</text>
 
-        <g font-size="9" fill="#1b3748" text-anchor="middle">
-          <rect x="65" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+        <g font-size="9" fill="#334155" text-anchor="middle">
+          <rect x="65" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="110" y="268">Gas 6-burner</text><text x="110" y="282">+ oven</text><text x="110" y="300">D1</text>
-          <rect x="165" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="165" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="210" y="272">Griddle</text><text x="210" y="300">D2</text>
-          <rect x="65" y="324" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="65" y="324" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="110" y="348">Twin fryer</text><text x="110" y="364">D3</text>
-          <rect x="165" y="324" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="165" y="324" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="210" y="348">Pasta cooker</text><text x="210" y="364">D4</text>
 
-          <rect x="305" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="305" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="350" y="272">Wok 2-ring</text><text x="350" y="300">D5</text>
-          <rect x="405" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="405" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="450" y="272">Steamer</text><text x="450" y="300">D6</text>
-          <rect x="305" y="324" width="190" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="305" y="324" width="190" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="400" y="348">Stock pot stove</text><text x="400" y="364">D7</text>
 
-          <rect x="545" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="545" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="590" y="268">Combi steamer</text><text x="590" y="284">D8</text>
-          <rect x="645" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="645" y="248" width="90" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="690" y="272">Solid top range</text><text x="690" y="300">D9</text>
-          <rect x="545" y="324" width="190" height="66" rx="4" fill="#fff" stroke="#94aab7"/>
+          <rect x="545" y="324" width="190" height="66" rx="4" fill="#fff" stroke="#94a3b8"/>
           <text x="640" y="348">Wok + steam cabinet</text><text x="640" y="364">D10</text>
         </g>
         <g id="flames"></g>
@@ -217,21 +227,21 @@ body.compact .stage { min-height: 0; }
         <g id="dampers"></g>
         <g id="sensors"></g>
 
-        <text x="26" y="424" font-size="12" fill="#345063" font-weight="600">SUPPLY AIR · 18.5 kW · LOW NEGATIVE PRESSURE</text>
-        <circle cx="90" cy="530" r="25" fill="#fff" stroke="#137a59" stroke-width="3"/>
+        <text x="26" y="424" font-size="12" fill="#475569" font-weight="600">SUPPLY AIR · 18.5 kW · LOW NEGATIVE PRESSURE</text>
+        <circle cx="90" cy="530" r="25" fill="#fff" stroke="#0f6e56" stroke-width="3"/>
         <g id="supFan">
-          <path d="M90 530 Q98 510 112 518 Q106 534 90 530" fill="#137a59" opacity=".85"/>
-          <path d="M90 530 Q112 538 106 552 Q88 546 90 530" fill="#137a59" opacity=".85"/>
-          <path d="M90 530 Q82 552 68 544 Q74 526 90 530" fill="#137a59" opacity=".85"/>
-          <path d="M90 530 Q68 522 74 508 Q92 514 90 530" fill="#137a59" opacity=".85"/>
+          <path d="M90 530 Q98 510 112 518 Q106 534 90 530" fill="#0f6e56" opacity=".85"/>
+          <path d="M90 530 Q112 538 106 552 Q88 546 90 530" fill="#0f6e56" opacity=".85"/>
+          <path d="M90 530 Q82 552 68 544 Q74 526 90 530" fill="#0f6e56" opacity=".85"/>
+          <path d="M90 530 Q68 522 74 508 Q92 514 90 530" fill="#0f6e56" opacity=".85"/>
         </g>
-        <circle cx="90" cy="530" r="6" fill="#137a59"/>
-        <text x="90" y="568" text-anchor="middle" font-size="10" fill="#156b52">Supply fan 18.5 kW</text>
-        <path d="M90 555 H790" stroke="#57c69c" stroke-width="20" fill="none"/>
-        <path d="M90 555 H790" stroke="#e5f4ec" stroke-width="12" fill="none"/>
-        <path id="supFlow" d="M100 550 H780" stroke="#137a59" stroke-width="3" stroke-dasharray="9 11" fill="none"/>
-        <g stroke="#137a59" stroke-width="2" marker-end="url(#ab)">
-          <path d="M180 545 V470"/><path d="M340 545 V470"/><path d="M500 545 V470"/><path d="M660 545 V470"/>
+        <circle cx="90" cy="530" r="6" fill="#0f6e56"/>
+        <text x="90" y="588" text-anchor="middle" font-size="10" fill="#085041">Supply fan · 18.5 kW</text>
+        <path d="M90 555 H790" stroke="#5dcaa5" stroke-width="20" fill="none"/>
+        <path d="M90 555 H790" stroke="#e1f5ee" stroke-width="12" fill="none"/>
+        <path id="supFlow" d="M100 550 H780" stroke="#0f6e56" stroke-width="3" stroke-dasharray="9 11" fill="none"/>
+        <g stroke="#0f6e56" stroke-width="2" marker-end="url(#ab)">
+          <path d="M180 545 V512"/><path d="M340 545 V512"/><path d="M500 545 V512"/><path d="M660 545 V512"/>
         </g>
 
         <g id="ambient">
@@ -242,43 +252,43 @@ body.compact .stage { min-height: 0; }
         </g>
 
         <g>
-          <rect x="250" y="470" width="145" height="86" rx="8" fill="#fff" stroke="#2b9fd4" stroke-width="2"/>
-          <text x="322" y="492" text-anchor="middle" font-size="10.5" fill="#0b2239" font-weight="600">Exhaust VFD cabinet</text>
-          <text x="322" y="508" text-anchor="middle" font-size="9" fill="#345063">22 kW · variable frequency drive</text>
-          <circle id="exLed" cx="266" cy="540" r="5" fill="#137a59"/>
-          <text id="exStat" x="278" y="544" font-size="9" fill="#137a59">AUTO</text>
+          <rect x="250" y="450" width="145" height="78" rx="8" fill="#fff" stroke="#185fa5" stroke-width="2"/>
+          <text x="322" y="472" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="600">Exhaust VFD cabinet</text>
+          <text x="322" y="488" text-anchor="middle" font-size="9" fill="#475569">22 kW · variable frequency drive</text>
+          <circle id="exLed" cx="266" cy="518" r="5" fill="#0f6e56"/>
+          <text id="exStat" x="278" y="522" font-size="9" fill="#0f6e56">AUTO</text>
 
-          <rect x="415" y="470" width="145" height="86" rx="8" fill="#fff" stroke="#137a59" stroke-width="2"/>
-          <text x="487" y="492" text-anchor="middle" font-size="10.5" fill="#156b52" font-weight="600">Supply air controller</text>
-          <text x="487" y="508" text-anchor="middle" font-size="9" fill="#345063">18.5 kW · pressure tracking</text>
-          <circle id="suLed" cx="431" cy="540" r="5" fill="#137a59"/>
-          <text id="suStat" x="443" y="544" font-size="9" fill="#137a59">TRACKING</text>
+          <rect x="415" y="450" width="145" height="78" rx="8" fill="#fff" stroke="#0f6e56" stroke-width="2"/>
+          <text x="487" y="472" text-anchor="middle" font-size="10.5" fill="#085041" font-weight="600">Supply air controller</text>
+          <text x="487" y="488" text-anchor="middle" font-size="9" fill="#475569">18.5 kW · pressure tracking</text>
+          <circle id="suLed" cx="431" cy="518" r="5" fill="#0f6e56"/>
+          <text id="suStat" x="443" y="522" font-size="9" fill="#0f6e56">TRACKING</text>
 
-          <rect x="580" y="470" width="190" height="86" rx="8" fill="#fff" stroke="#7f77dd" stroke-width="2"/>
-          <text x="675" y="490" text-anchor="middle" font-size="10.5" fill="#3c3489" font-weight="600">AICOOKS smart control box</text>
-          <rect x="592" y="500" width="166" height="42" rx="4" fill="#eeedfe"/>
-          <text id="boxStatus" x="675" y="516" text-anchor="middle" font-size="9" fill="#3c3489">Live: Auto energy-saving mode</text>
-          <text id="boxStatus2" x="675" y="531" text-anchor="middle" font-size="9" fill="#534ab7">10 dampers / 20 sensors / UV x10</text>
+          <rect x="580" y="450" width="190" height="78" rx="8" fill="#fff" stroke="#7f77dd" stroke-width="2"/>
+          <text x="675" y="470" text-anchor="middle" font-size="10.5" fill="#3c3489" font-weight="600">AICOOKS smart control box</text>
+          <rect x="592" y="480" width="166" height="42" rx="4" fill="#eeedfe"/>
+          <text id="boxStatus" x="675" y="496" text-anchor="middle" font-size="9" fill="#3c3489">Live: Auto energy-saving mode</text>
+          <text id="boxStatus2" x="675" y="513" text-anchor="middle" font-size="9" fill="#534ab7">10 dampers · 20 sensors · UV</text>
         </g>
 
         <g>
-          <rect x="580" y="424" width="88" height="30" rx="5" fill="#fff" stroke="#7f77dd" stroke-width="1.5"/>
-          <text x="624" y="443" text-anchor="middle" font-size="9" fill="#3c3489" id="bmsText">BMS connected</text>
-          <rect x="682" y="424" width="88" height="30" rx="5" fill="#fff" stroke="#a32d2d" stroke-width="1.5"/>
-          <text x="726" y="443" text-anchor="middle" font-size="9" fill="#791f1f" id="fireText">Fire standby</text>
+          <rect x="580" y="408" width="88" height="28" rx="5" fill="#fff" stroke="#7f77dd" stroke-width="1.5"/>
+          <text x="624" y="426" text-anchor="middle" font-size="9" fill="#3c3489" id="bmsText">BMS connected</text>
+          <rect x="682" y="408" width="88" height="28" rx="5" fill="#fff" stroke="#a32d2d" stroke-width="1.5"/>
+          <text x="726" y="426" text-anchor="middle" font-size="9" fill="#791f1f" id="fireText">Fire standby</text>
         </g>
 
         <g class="sig" fill="none" stroke-width="1.6">
-          <path id="sigA" d="M160 220 C200 380 430 430 580 495" stroke="#d85a30"/>
-          <path id="sigB" d="M400 220 C410 350 480 430 580 500" stroke="#d85a30"/>
-          <path id="sigC" d="M640 220 C640 340 640 430 620 495" stroke="#d85a30"/>
-          <path id="sigEx" d="M580 500 C480 490 400 510 395 510" stroke="#2b9fd4"/>
-          <path id="sigSu" d="M580 500 C520 505 490 510 560 510" stroke="#137a59"/>
-          <path id="sigUv" d="M675 470 C720 300 790 200 790 148" stroke="#ba7517"/>
-          <path id="sigBms" d="M624 424 V470" stroke="#7f77dd"/>
-          <path id="sigFire" d="M726 454 V470" stroke="#a32d2d"/>
+          <path id="sigA" d="M160 220 C200 370 430 400 580 462" stroke="#d85a30"/>
+          <path id="sigB" d="M400 220 C410 340 480 400 580 466" stroke="#d85a30"/>
+          <path id="sigC" d="M640 220 C640 330 640 400 620 462" stroke="#d85a30"/>
+          <path id="sigEx" d="M580 458 C520 430 400 430 322 448" stroke="#185fa5"/>
+          <path id="sigSu" d="M580 458 C550 430 480 430 487 448" stroke="#0f6e56"/>
+          <path id="sigUv" d="M675 450 C720 300 790 200 790 148" stroke="#ba7517"/>
+          <path id="sigBms" d="M624 436 V450" stroke="#7f77dd"/>
+          <path id="sigFire" d="M726 436 V450" stroke="#a32d2d"/>
         </g>
-        <text x="40" y="606" font-size="9.5" fill="#94aab7">Signal: Sensors → AICOOKS control box → Exhaust VFD / Supply controller / UV / BMS / Fire interlock　　 Airflow: Hoods → UV → Exhaust fan → Discharge; Supply air → Kitchen make-up</text>
+        <text x="40" y="606" font-size="9.5" fill="#94a3b8">Signal: Sensors → AICOOKS control box → Exhaust VFD / Supply controller / UV / BMS / Fire interlock　　 Airflow: Hoods → UV → Exhaust fan → Discharge; Supply air → Kitchen make-up</text>
       </svg>
       <div class="caption" id="caption">Initialising…</div>
     </section>
@@ -314,7 +324,7 @@ body.compact .stage { min-height: 0; }
         </div>
         <div class="usage">
           <div class="urow"><span>Traditional</span><div class="utrack"><i style="width:100%;background:#d85a30"></i></div><span id="aTrad">252,000 kWh</span></div>
-          <div class="urow"><span>With DCKV</span><div class="utrack"><i id="aDckvBar" style="width:29.33%;background:#137a59"></i></div><span id="aDckv">73,915 kWh</span></div>
+          <div class="urow"><span>With DCKV</span><div class="utrack"><i id="aDckvBar" style="width:29.33%;background:#0f6e56"></i></div><span id="aDckv">73,915 kWh</span></div>
         </div>
         <div class="model" id="liveProj">Live scenario: —</div>
         <div class="model">MODEL · Fan law P ∝ n³ · Weighted factor WF = Σ(n³·h)/Σh = <b id="aWf">0.2933</b> · E = P·WF·h/η · η=90% · 5,600 h/yr · $0.08/kWh · HVAC +30% · CAPEX $20,000. Source: AICOOKS_DCKV_Calculator_V0825.</div>
@@ -335,8 +345,8 @@ body.compact .stage { min-height: 0; }
         <canvas id="chart" role="img" aria-label="Fixed speed 40.5 kW versus DCKV actual power curve"></canvas>
         <div class="legend">
           <span><i class="sw" style="background:#d85a30"></i>Fixed 40.5 kW</span>
-          <span><i class="sw" style="background:#2b9fd4"></i>DCKV actual</span>
-          <span><i class="sw" style="background:#cfe8dc"></i>Saving area</span>
+          <span><i class="sw" style="background:#185fa5"></i>DCKV actual</span>
+          <span><i class="sw" style="background:#bfe3d3"></i>Saving area</span>
         </div>
       </div>
 
@@ -362,14 +372,11 @@ body.compact .stage { min-height: 0; }
     </aside>
   </main>
 
-  <footer><a href="/" style="color:#2b9fd4;text-decoration:underline">← Back to AICOOKS DCKV</a> &nbsp;·&nbsp; Demo simplified from the real project. Fan power follows the cube law; pressure and savings are estimates — actual results subject to commissioning and electricity meter readings.</footer>
+  <footer>Demo simplified from the real project. Fan power follows the cube law; pressure and savings are estimates — actual results subject to commissioning and electricity meter readings.</footer>
 </div>
 
 <script>
 (function () {
-  var _p = new URLSearchParams(location.search);
-  if (_p.get('embed') === '1') document.body.classList.add('embed');
-  if (_p.get('compact') === '1') document.body.classList.add('compact');
   var NS = "http://www.w3.org/2000/svg";
   function svgEl(tag, attrs) {
     var e = document.createElementNS(NS, tag);
@@ -427,15 +434,15 @@ body.compact .stage { min-height: 0; }
 
   damperX.forEach(function (x, i) {
     var g = svgEl("g", {});
-    var c = svgEl("circle", { cx: x, cy: 220, r: 9, fill: "#fff", stroke: "#137a59", "stroke-width": 2 });
-    var blade = svgEl("line", { x1: x - 7, y1: 220, x2: x + 7, y2: 220, stroke: "#137a59", "stroke-width": 3, "stroke-linecap": "round" });
+    var c = svgEl("circle", { cx: x, cy: 220, r: 9, fill: "#fff", stroke: "#0f6e56", "stroke-width": 2 });
+    var blade = svgEl("line", { x1: x - 7, y1: 220, x2: x + 7, y2: 220, stroke: "#0f6e56", "stroke-width": 3, "stroke-linecap": "round" });
     g.appendChild(c); g.appendChild(blade); damperGroup.appendChild(g);
     dampers.push({ x: x, blade: blade, angle: 12, bias: 0.7 + (i % 4) * 0.1 });
-    var ir = svgEl("circle", { cx: x - 6, cy: 238, r: 3.5, fill: "#94aab7" });
-    var sm = svgEl("circle", { cx: x + 6, cy: 238, r: 3.5, fill: "#94aab7" });
+    var ir = svgEl("circle", { cx: x - 6, cy: 238, r: 3.5, fill: "#94a3b8" });
+    var sm = svgEl("circle", { cx: x + 6, cy: 238, r: 3.5, fill: "#94a3b8" });
     sensorGroup.appendChild(ir); sensorGroup.appendChild(sm);
     sensors.push({ ir: ir, sm: sm, x: x });
-    var lamp = svgEl("rect", { x: 748 + i * 7, y: 114, width: 5, height: 24, rx: 1, fill: "#c2d4de", style: "cursor:pointer" });
+    var lamp = svgEl("rect", { x: 748 + i * 7, y: 114, width: 5, height: 24, rx: 1, fill: "#cbd5e1", style: "cursor:pointer" });
     lamp.addEventListener("click", (function (idx) { return function () { uvOn[idx] = !uvOn[idx]; }; })(i));
     uvGroup.appendChild(lamp);
     uvLamps.push(lamp); uvOn.push(true);
@@ -448,7 +455,7 @@ body.compact .stage { min-height: 0; }
     flameGroup.appendChild(f); flames.push(f);
   });
   for (var s = 0; s < 14; s++) {
-    var c = svgEl("circle", { r: 5 + (s % 3) * 2, fill: "#94aab7", opacity: 0 });
+    var c = svgEl("circle", { r: 5 + (s % 3) * 2, fill: "#94a3b8", opacity: 0 });
     smokeGroup.appendChild(c);
     smoke.push({ el: c, x: 80 + (s * 47) % 640, y: 200 - (s * 13) % 90, seed: s * 0.6 });
   }
@@ -526,7 +533,7 @@ body.compact .stage { min-height: 0; }
     var w = chart.clientWidth, h = chart.clientHeight, pad = { l: 28, r: 6, t: 6, b: 14 };
     var pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "#e7eef2"; ctx.fillStyle = "#94aab7"; ctx.font = "9px Segoe UI,Arial";
+    ctx.strokeStyle = "#e2e8f0"; ctx.fillStyle = "#94a3b8"; ctx.font = "9px Segoe UI,Arial";
     for (var v = 0; v <= 40; v += 10) {
       var y = pad.t + ph - (v / 40) * ph;
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
@@ -539,10 +546,10 @@ body.compact .stage { min-height: 0; }
     ctx.beginPath(); ctx.moveTo(px(0), py(CFG.totalKW));
     for (var i = 1; i < n; i++) ctx.lineTo(px(i), py(CFG.totalKW));
     for (var j = n - 1; j >= 0; j--) ctx.lineTo(px(j), py(d[j]));
-    ctx.closePath(); ctx.fillStyle = "#cfe8dc"; ctx.fill();
+    ctx.closePath(); ctx.fillStyle = "#bfe3d3"; ctx.fill();
     ctx.beginPath(); ctx.strokeStyle = "#d85a30"; ctx.lineWidth = 1.5;
     ctx.moveTo(px(0), py(CFG.totalKW)); ctx.lineTo(px(n - 1), py(CFG.totalKW)); ctx.stroke();
-    ctx.beginPath(); ctx.strokeStyle = "#2b9fd4"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.strokeStyle = "#185fa5"; ctx.lineWidth = 2;
     for (var k = 0; k < n; k++) { if (k === 0) ctx.moveTo(px(k), py(d[k])); else ctx.lineTo(px(k), py(d[k])); }
     ctx.stroke();
   }
@@ -593,24 +600,24 @@ body.compact .stage { min-height: 0; }
     });
     var heat = state.load / 100;
     sensors.forEach(function (s) {
-      var col = state.fire ? "#a32d2d" : heat > 0.6 ? "#d85a30" : heat > 0.25 ? "#ba7517" : "#94aab7";
+      var col = state.fire ? "#a32d2d" : heat > 0.6 ? "#d85a30" : heat > 0.25 ? "#ba7517" : "#94a3b8";
       s.ir.setAttribute("fill", col); s.sm.setAttribute("fill", col);
     });
     flames.forEach(function (f) { f.setAttribute("opacity", String(0.25 + heat * 0.75)); });
     uvLamps.forEach(function (l, i) {
       var on = state.uvMaster && !state.fire && (state.load > 10 + i * 3) && uvOn[i] !== false;
-      l.setAttribute("fill", on ? "#ef9f27" : "#c2d4de");
+      l.setAttribute("fill", on ? "#ef9f27" : "#cbd5e1");
       listRows[i].dot.className = "uvdot" + (on ? " on" : "");
     });
 
-    el.exLed.setAttribute("fill", state.fire ? "#d85a30" : "#137a59");
-    el.suLed.setAttribute("fill", state.fire ? "#a32d2d" : "#137a59");
-    el.exStat.setAttribute("fill", state.fire ? "#d85a30" : "#137a59");
-    el.suStat.setAttribute("fill", state.fire ? "#a32d2d" : "#137a59");
+    el.exLed.setAttribute("fill", state.fire ? "#d85a30" : "#0f6e56");
+    el.suLed.setAttribute("fill", state.fire ? "#a32d2d" : "#0f6e56");
+    el.exStat.setAttribute("fill", state.fire ? "#d85a30" : "#0f6e56");
+    el.suStat.setAttribute("fill", state.fire ? "#a32d2d" : "#0f6e56");
     el.exStat.textContent = state.fire ? "MAX" : "AUTO";
     el.suStat.textContent = state.fire ? "STOPPED" : "TRACKING";
     el.boxStatus.textContent = state.fire ? "Live: FIRE INTERLOCK" : "Live: Auto energy-saving mode";
-    el.boxStatus2.textContent = "Dampers 10/10 online · Sensors 20/20 · UV " + uvLamps.filter(function (l) { return l.getAttribute("fill") === "#ef9f27"; }).length + "/10";
+    el.boxStatus2.textContent = "10 dampers · 20 sensors · UV " + uvLamps.filter(function (l) { return l.getAttribute("fill") === "#ef9f27"; }).length + "/10";
     el.bmsText.textContent = state.bms ? (state.fire ? "BMS ALARM" : "BMS connected") : "BMS offline";
     el.bmsText.setAttribute("fill", state.fire ? "#a32d2d" : "#3c3489");
 
@@ -700,28 +707,31 @@ body.compact .stage { min-height: 0; }
   resizeChart();
   requestAnimationFrame(tick);
 })();
+</script>
 
-/* Report the true content height to the host page so the embedding iframe can
-   grow to fit. This removes the nested scrolling that misaligns the caption
-   and metric cards on WeChat / UC mobile browsers. */
+<script>
+/* Report the true content height to the embedding iframe so it grows to fit
+   without nested scrolling on WeChat / UC mobile browsers. */
 (function () {
   if (!/[?&]embed=1/.test(location.search)) return;
   var last = -1;
   function measure() {
-    // Measure the app box itself, not documentElement (which grows with the
-    // iframe and caused a feedback loop). Add a small breathing margin.
     var app = document.querySelector('.app');
-    return Math.ceil((app ? app.getBoundingClientRect().height : 0)) + 4;
+    return Math.ceil((app ? app.getBoundingClientRect().height : 0)) + 6;
   }
   function report(force) {
     var h = measure();
-    if (h > 0 && (force === true || h !== last)) {
+    if (h > 0 && (force === true || Math.abs(h - last) >= 3)) {
       last = h;
       try { window.parent.postMessage({ aicooksDemoHeight: h }, '*'); } catch (e) {}
     }
   }
-  window.addEventListener('load', function () { report(true); setTimeout(report, 500); setTimeout(report, 1500); });
+  window.addEventListener('load', function () { report(true); setTimeout(function(){report(true);}, 600); });
   window.addEventListener('resize', function () { report(true); });
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(function () { report(false); }).observe(document.body); } catch (e) {}
+  }
+  setInterval(function () { report(false); }, 1200);
 })();
 </script>
 </body>

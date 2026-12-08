@@ -330,6 +330,11 @@ strong, b { font-weight: 650; }
 .calc-outputs { padding: clamp(24px, 3vw, 40px); background: var(--ink); color: var(--white); }
 .calc-group { margin-bottom: 28px; }
 .calc-group h3 { font-size: .78rem; font-family: var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber-deep); margin-bottom: 16px; }
+.load-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.load-grid > div { background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.load-grid span { display: block; font-size: .72rem; color: var(--muted); margin-bottom: 6px; }
+.load-grid b { font-weight: 600; }
+.load-grid input { width: 100%; }
 .field { margin-bottom: 16px; }
 .field label { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 600; margin-bottom: 7px; color: #2b4353; }
 .field label .hint { font-weight: 400; color: var(--muted); font-size: .76rem; }
@@ -539,7 +544,22 @@ strong, b { font-weight: 650; }
   .feature-case img { max-height: 220px; }
 }
 
+/* Motion banner: a real kitchen photo with a slow Ken Burns pan, plus a
+   moving highlight line. Static-host friendly — pure CSS, no JS. */
+.motion-banner { position: relative; overflow: hidden; min-height: 320px; display: flex; align-items: center; background: var(--ink); }
+.motion-banner__media { position: absolute; inset: -6%; background: url("/assets/images/banner-jw-marriott.jpg") center/cover no-repeat; animation: mb-pan 26s ease-in-out infinite alternate; will-change: transform; }
+.motion-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,34,57,.90) 0%, rgba(11,34,57,.62) 40%, rgba(11,34,57,.08) 100%); }
+.motion-banner__line { position: absolute; left: 0; top: 0; height: 3px; width: 34%; background: linear-gradient(90deg, var(--amber), transparent); animation: mb-line 9s ease-in-out infinite; z-index: 2; }
+.motion-banner__inner { position: relative; z-index: 3; padding: 56px 0; color: #fff; }
+.motion-banner__inner .eyebrow { color: var(--amber); }
+.motion-banner h2 { color: #fff; max-width: 20ch; margin-bottom: 18px; }
+.motion-banner p { color: #d6e6ee; max-width: 52ch; }
+.motion-banner .btn--light { border-color: rgba(255,255,255,.55); color: #fff; }
+@keyframes mb-pan { from { transform: scale(1.02) translateX(-1.5%); } to { transform: scale(1.08) translateX(1.5%); } }
+@keyframes mb-line { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+@media (prefers-reduced-motion: reduce) { .motion-banner__media, .motion-banner__line { animation: none; } }
+
 @media print {
-  .site-header, .site-footer, .cta-band, .nav-toggle { display: none !important; }
+  .site-header, .site-footer, .cta-band, .nav-toggle, .motion-banner { display: none !important; }
   body { background: #fff; color: #000; }
 }

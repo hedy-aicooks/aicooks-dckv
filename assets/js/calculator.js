@@ -1,193 +1,165 @@
-/* Fan energy savings estimator — AICOOKS DCKV.
-   Model: P ∝ speed³ (fan affinity laws). Screening estimate only. */
+/* AICOOKS kitchen ventilation savings estimator.
+   Screening estimate using the fan affinity law (P proportional to n cubed).
+   Not a project commitment. All assumptions are visible to the visitor. */
 (function () {
   'use strict';
   var form = document.getElementById('savings-calculator');
   if (!form) return;
 
-  var TARIFFS = {
-    CN: { label: 'China (CNY)', value: 0.85, currency: '¥' },
-    SG: { label: 'Singapore (SGD)', value: 0.28, currency: 'S$' },
-    US: { label: 'United States (USD)', value: 0.16, currency: '$' },
-    AU: { label: 'Australia (AUD)', value: 0.32, currency: 'A$' },
-    VN: { label: 'Vietnam (VND)', value: 2200, currency: '₫' },
-    ID: { label: 'Indonesia (IDR)', value: 1500, currency: 'Rp' },
-    MY: { label: 'Malaysia (MYR)', value: 0.55, currency: 'RM' },
-    TH: { label: 'Thailand (THB)', value: 4.2, currency: '฿' },
-    OTHER: { label: 'Other / custom', value: 0.20, currency: '$' }
+  var CURRENCIES = {
+    CNY:{v:0.85,s:'¥'}, HKD:{v:1.3,s:'HK$'}, JPY:{v:16,s:'¥'}, KRW:{v:120,s:'₩'},
+    TWD:{v:3.2,s:'NT$'}, SGD:{v:0.28,s:'S$'}, MYR:{v:0.55,s:'RM'}, THB:{v:4.2,s:'฿'},
+    VND:{v:2200,s:'₫'}, IDR:{v:1500,s:'Rp'}, PHP:{v:6.0,s:'₱'}, INR:{v:8.5,s:'₹'},
+    AED:{v:0.38,s:'د.إ'}, SAR:{v:0.38,s:'﷼'}, QAR:{v:0.36,s:'﷼'}, TRY:{v:1.6,s:'₺'},
+    ILS:{v:0.45,s:'₪'}, USD:{v:0.16,s:'$'}, CAD:{v:0.17,s:'C$'}, EUR:{v:0.22,s:'€'},
+    GBP:{v:0.24,s:'£'}, AUD:{v:0.32,s:'A$'}, NZD:{v:0.34,s:'NZ$'}, SEK:{v:1.6,s:'kr'},
+    PLN:{v:0.85,s:'zł'}, ZAR:{v:2.2,s:'R'}, BRL:{v:0.9,s:'R$'}, CUSTOM:{v:0.20,s:'$'}
   };
+  // Realistic recoverable fraction by current control method.
+  var CONTROL_FACTOR = {
+    fixed:1.0, damper:0.92, 'vfd-manual':0.62, timer:0.70, 'dckv-existing':0.30
+  };
+  var VFD_FACTOR = { no:1.0, yes:0.72, partial:0.88 };
 
   var country = document.getElementById('calc-country');
   var priceInput = document.getElementById('calc-price');
+  var symbolInput = document.getElementById('calc-currency-symbol');
   var priceHint = document.getElementById('price-hint');
-  var customNote = document.getElementById('custom-tariff-note');
 
-  function money(value, currency) {
-    if (currency === '₫' || currency === 'Rp' || currency === '฿') {
-      return currency + Math.round(value).toLocaleString('en-US');
+  function num(id){ var el=document.getElementById(id); if(!el) return 0; var v=parseFloat(el.value); return isNaN(v)?0:v; }
+  function money(v, sym){
+    var digits = (Math.abs(v)>=1000) ? 0 : 2;
+    return sym + v.toLocaleString('en-US', {minimumFractionDigits:digits, maximumFractionDigits:digits});
+  }
+  function currencySymbol(){
+    if (country.value === 'CUSTOM') return (symbolInput && symbolInput.value.trim()) || '$';
+    return CURRENCIES[country.value].s;
+  }
+  function syncCountry(){
+    if (country.value !== 'CUSTOM') {
+      priceInput.value = CURRENCIES[country.value].v;
+      symbolInput.value = CURRENCIES[country.value].s;
     }
-    return currency + value.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    priceHint.textContent = 'Indicative commercial tariff — replace with your own electricity bill.';
   }
 
-  function syncCountry() {
-    var t = TARIFFS[country.value];
-    priceInput.value = t.value;
-    priceHint.textContent = 'Indicative commercial tariff for ' + t.label.split(' (')[0] + ' — replace with your own bill.';
-    customNote.hidden = country.value !== 'OTHER';
-  }
-
-  function num(id) {
-    var el = document.getElementById(id);
-    var v = parseFloat(el.value);
-    return isNaN(v) ? 0 : v;
-  }
-
-  function selected(name) {
-    var el = form.querySelector('input[name="' + name + '"]:checked');
-    return el ? parseFloat(el.value) : 0;
-  }
-
-  function calculate() {
-    var exhaustKW = num('calc-exhaust-kw');
+  function calculate(){
+    var exKW = num('calc-exhaust-kw');
+    var suKW = num('calc-supply-kw');
+    var makeupPct = num('calc-makeup-ratio')/100;
+    if (suKW <= 0) suKW = exKW * makeupPct;
     var hours = num('calc-hours');
     var days = num('calc-days');
-    var airflow = selected('activity') || 0.70;           // airflow fraction under DCKV
-    var makeupRatio = num('calc-makeup-ratio') / 100;      // make-up air as % of exhaust
-    var conditioned = num('calc-conditioned') / 100;       // share of make-up air that is conditioned
-    var cop = num('calc-cop') || 3.0;
+    var low = Math.max(0, num('load-low'))/100;
+    var med = Math.max(0, num('load-med'))/100;
+    var high = Math.max(0, num('load-high'))/100;
+    var loadSum = low+med+high || 1;
+    low/=loadSum; med/=loadSum; high/=loadSum;
+    // Average airflow fraction: low 55%, medium 70%, peak 100%.
+    var avgFlow = low*0.55 + med*0.70 + high*1.00;
+    var cube = Math.pow(avgFlow,3);
+    var controlFactor = CONTROL_FACTOR[document.getElementById('calc-current').value] || 1;
+    var vfdFactor = VFD_FACTOR[document.getElementById('calc-has-vfd').value] || 1;
+    var recover = controlFactor * vfdFactor;
+
+    var runHours = hours*days*52;
+    var baselineEx = exKW*runHours;
+    var baselineSu = suKW*runHours;
+    var exhaustSaved = baselineEx*(1-cube)*recover;
+    var supplySaved = baselineSu*(1-cube)*recover;
+
+    var conditioned = num('calc-conditioned')/100;
+    var cop = num('calc-cop') || 3;
+    var coolingSaved = (supplySaved*conditioned*1.8)/cop;
+    var totalKWh = exhaustSaved + supplySaved + coolingSaved;
+
     var tariff = num('calc-price');
+    var sym = currencySymbol();
     var grid = num('calc-grid') || 0.5;
-    var controlMakeup = document.getElementById('calc-control-makeup').checked ? 1 : 0;
+    var costSaved = totalKWh*tariff;
+    var capex = num('calc-capex') + num('calc-install');
+    var maint = num('calc-maint');
+    var netSaving = costSaved - maint;
+    var payback = netSaving>0 ? capex/netSaving : 0;
+    var baselineKWh = baselineEx + baselineSu + (baselineSu*conditioned*1.8)/cop;
+    var pct = baselineKWh>0 ? (totalKWh/baselineKWh)*100 : 0;
+    var co2 = totalKWh*grid/1000;
 
-    var weeks = 52;
-    var runHours = hours * days * weeks;
-    var baselineFan = exhaustKW * runHours;                 // fans at 100% all service
-    var cube = Math.pow(airflow, 3);
-    var exhaustSaved = baselineFan * (1 - cube);
-
-    var makeupSaved = 0;
-    if (controlMakeup) {
-      makeupSaved = baselineFan * makeupRatio * (1 - cube);
-    }
-
-    // Conditioned make-up air: fewer kWh of air thrown away by the hood.
-    // Simplified: 1 kW of fan avoids roughly 1.8 kW of cooling at these conditions.
-    var coolingSaved = 0;
-    if (controlMakeup && conditioned > 0) {
-      var avoidedAirflowEnergy = makeupSaved * conditioned;
-      coolingSaved = (avoidedAirflowEnergy * 1.8) / cop;
-    }
-
-    var totalKWh = exhaustSaved + makeupSaved + coolingSaved;
-    var cost = totalKWh * tariff;
-    var co2 = totalKWh * grid / 1000;
-    // Baseline includes exhaust + make-up air + the cooling of that make-up air.
-    var baselineCooling = controlMakeup ? (baselineFan * makeupRatio * conditioned * 1.8) / cop : 0;
-    var baselineCost = (baselineFan * (1 + makeupRatio * controlMakeup) + baselineCooling) * tariff;
-    var pct = baselineCost > 0 ? (cost / baselineCost) * 100 : 0;
-
-    var currency = TARIFFS[country.value].currency;
     document.getElementById('out-kwh').textContent = Math.round(totalKWh).toLocaleString('en-US') + ' kWh';
-    document.getElementById('out-cost').textContent = money(cost, currency);
+    document.getElementById('out-cost').textContent = money(costSaved, sym);
     document.getElementById('out-co2').textContent = co2.toFixed(1) + ' t CO₂e';
-    document.getElementById('out-pct').textContent = pct.toFixed(0) + '% of fan + cooling bill';
+    document.getElementById('out-pct').textContent = pct.toFixed(0) + '% of baseline';
+    var pb = document.getElementById('out-payback');
+    pb.textContent = netSaving>0 ? (payback.toFixed(1) + ' years') : 'n/a';
 
     var bars = [
-      { label: 'Exhaust fan motors', value: exhaustSaved, color: '68%' },
-      { label: 'Make-up air fans', value: makeupSaved, color: '22%' },
-      { label: 'Cooling and dehumidification', value: coolingSaved, color: '10%' }
+      {label:'Exhaust fan motors', value:exhaustSaved},
+      {label:'Supply / make-up fans', value:supplySaved},
+      {label:'Cooling and dehumidification', value:coolingSaved}
     ];
-    var max = Math.max(1, exhaustSaved, makeupSaved, coolingSaved);
-    bars.forEach(function (b, i) {
-      var row = document.getElementById('bar-' + i);
-      row.querySelector('.bar-label span:first-child').textContent = b.label;
-      row.querySelector('.bar-label span:last-child').textContent = Math.round(b.value).toLocaleString('en-US') + ' kWh';
-      row.querySelector('.bar-fill').style.width = (b.value / max * 100) + '%';
+    var max = Math.max(1, exhaustSaved, supplySaved, coolingSaved);
+    bars.forEach(function(b,i){
+      var row=document.getElementById('bar-'+i);
+      if(!row) return;
+      row.querySelector('.bar-label span:first-child').textContent=b.label;
+      row.querySelector('.bar-label span:last-child').textContent=Math.round(b.value).toLocaleString('en-US')+' kWh';
+      row.querySelector('.bar-fill').style.width=(b.value/max*100)+'%';
     });
 
-    var caption = document.getElementById('result-caption');
-    caption.textContent = 'Based on ' + exhaustKW + ' kW exhaust fans running ' + hours + ' h/day, ' + days + ' days/week at ' + Math.round(airflow * 100) + '% average airflow with DCKV.';
+    var caption=document.getElementById('result-caption');
+    if(caption){
+      caption.textContent='Based on '+exKW+' kW exhaust and '+suKW.toFixed(1)+' kW supply fans, '+hours+' h/day, '+days+' days/week, average airflow '+Math.round(avgFlow*100)+'% ('+Math.round(low*100)+'/'+Math.round(med*100)+'/'+Math.round(high*100)+'% low/medium/peak load), '+document.getElementById('calc-current').value+' control.';
+    }
 
-    // Populate the hidden fields used by the email-the-results form.
-    var resultsField = document.getElementById('calc-email-results');
-    if (resultsField) {
-      resultsField.value = [
-        'AICOOKS DCKV — kitchen energy estimate',
-        '',
+    var rf=document.getElementById('calc-email-results');
+    if(rf){
+      rf.value=[
+        'AICOOKS DCKV — preliminary kitchen energy estimate (not a commitment)','',
         'INPUTS',
-        'Country/region: ' + TARIFFS[country.value].label,
-        'Exhaust fan rating: ' + exhaustKW + ' kW',
-        'Operating hours: ' + hours + ' h/day, ' + days + ' days/week',
-        'Average airflow with DCKV: ' + Math.round(airflow * 100) + '%',
-        'Make-up air fans: ' + (controlMakeup ? 'controlled (' + num('calc-makeup-ratio') + '% of exhaust)' : 'not controlled'),
-        'Conditioned make-up air: ' + num('calc-conditioned') + '%',
-        'Cooling COP: ' + cop,
-        'Tariff: ' + tariff + ' ' + currency + '/kWh',
-        'Grid emission factor: ' + grid + ' kg CO2e/kWh',
-        '',
+        'Country/currency: '+country.value,
+        'Tariff: '+tariff+' '+sym+'/kWh',
+        'Exhaust nameplate: '+exKW+' kW',
+        'Supply nameplate: '+suKW.toFixed(1)+' kW',
+        'Hours: '+hours+' h/day, '+days+' days/week',
+        'Load shares low/medium/peak: '+Math.round(low*100)+'% / '+Math.round(med*100)+'% / '+Math.round(high*100)+'%',
+        'Current control: '+document.getElementById('calc-current').value,
+        'Existing VFD: '+document.getElementById('calc-has-vfd').value,
+        'Conditioned make-up air: '+num('calc-conditioned')+'%',
+        'Cooling COP: '+cop,
+        'Grid factor: '+grid+' kg CO2e/kWh',
+        'Investment: '+money(num('calc-capex'),sym)+' + install '+money(num('calc-install'),sym),
+        'Annual maintenance: '+money(maint,sym),'',
         'RESULTS',
-        'Estimated annual electricity saved: ' + Math.round(totalKWh).toLocaleString('en-US') + ' kWh',
-        'Estimated annual cost saved: ' + money(cost, currency),
-        'Estimated annual CO2 avoided: ' + co2.toFixed(1) + ' t CO2e',
-        'Share of baseline fan + cooling bill: ' + pct.toFixed(0) + '%',
-        'Breakdown — exhaust: ' + Math.round(exhaustSaved).toLocaleString('en-US') +
-          ' kWh, make-up: ' + Math.round(makeupSaved).toLocaleString('en-US') +
-          ' kWh, cooling: ' + Math.round(coolingSaved).toLocaleString('en-US') + ' kWh',
-        '',
-        'Screening estimate only. Verified savings require a site survey and measured baseline.'
+        'Estimated annual electricity saved: '+Math.round(totalKWh).toLocaleString('en-US')+' kWh',
+        'Estimated annual cost saving: '+money(costSaved,sym),
+        'Estimated simple payback: '+(netSaving>0?payback.toFixed(1)+' years':'n/a'),
+        'CO2 avoided: '+co2.toFixed(1)+' t',
+        'Saving by source — exhaust '+Math.round(exhaustSaved)+' kWh, supply '+Math.round(supplySaved)+' kWh, cooling '+Math.round(coolingSaved)+' kWh','',
+        'Screening estimate only. Verified savings require site survey and measured baseline.'
       ].join('\n');
     }
-
-    // Structured data stays honest: this is a screening tool, not a guarantee.
   }
 
-  // Email the estimate to the visitor via Web3Forms (no backend required).
-  var emailForm = document.getElementById('calc-email-form');
-  if (emailForm) {
-    emailForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = document.getElementById('calc-send-btn');
-      var status = document.getElementById('calc-send-status');
-      // Re-run so the hidden results always match the current inputs.
-      calculate();
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-      if (status) { status.textContent = ''; status.style.color = ''; }
-      var data = new FormData(emailForm);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
-        .then(function (r) { return r.json(); })
-        .then(function (json) {
-          if (json && json.success) {
-            if (status) { status.style.color = '#137a59'; status.textContent = 'Sent — check your inbox. A copy has also reached our team.'; }
-            emailForm.reset();
-          } else {
-            throw new Error('submit failed');
-          }
-        })
-        .catch(function () {
-          if (status) {
-            status.style.color = '#b45309';
-            status.textContent = 'Email could not be sent right now. Please use the contact form instead.';
-          }
-        })
-        .finally(function () {
-          if (btn) { btn.disabled = false; btn.textContent = 'Send results to my email'; }
-        });
+  var emailForm=document.getElementById('calc-email-form');
+  if(emailForm){
+    emailForm.addEventListener('submit',function(e){
+      e.preventDefault(); calculate();
+      var btn=document.getElementById('calc-send-btn');
+      var status=document.getElementById('calc-send-status');
+      if(btn){btn.disabled=true;btn.textContent='Sending…';}
+      var data=new FormData(emailForm);
+      fetch('https://api.web3forms.com/submit',{method:'POST',body:data})
+        .then(function(r){return r.json();})
+        .then(function(j){ if(!j||!j.success) throw new Error('failed');
+          if(status){status.style.color='#137a59';status.textContent='Sent — check your inbox.';} emailForm.reset(); })
+        .catch(function(){ if(status){status.style.color='#b45309';status.textContent='Could not send right now — please use the contact form.';} })
+        .then(function(){ if(btn){btn.disabled=false;btn.textContent='Send results to my email';} });
     });
   }
 
-  form.addEventListener('change', function (e) {
-    if (e.target === country) { syncCountry(); }
-    calculate();
-  });
-  form.addEventListener('input', function (e) {
-    if (e.target === priceInput || e.target.id === 'calc-price') {
-      var t = TARIFFS[country.value];
-      // if user edits tariff, keep it (they know their bill)
-    }
-    calculate();
-  });
-  form.addEventListener('submit', function (e) { e.preventDefault(); calculate(); });
-
+  form.addEventListener('change',function(e){ if(e.target===country) syncCountry(); calculate(); });
+  form.addEventListener('input',calculate);
+  form.addEventListener('submit',function(e){e.preventDefault();calculate();});
   syncCountry();
   calculate();
 })();
