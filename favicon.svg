@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI - AICOOKS DCKV">
+  <rect width="64" height="64" rx="14" fill="#0B2239"/>
+  <g fill="none" stroke="#8BC53F" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 48 L21 16 L31 48" stroke-width="6"/>
+    <path d="M15 38 H27" stroke-width="5"/>
+    <path d="M47 20 V44" stroke-width="6"/>
+    <path d="M41 20 H53" stroke-width="5"/>
+    <path d="M41 44 H53" stroke-width="5"/>
+  </g>
+</svg>
